@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ILY</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffebf0;
+      overflow: hidden;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      animation: fade 0.5s ease-in-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4d6d;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 25px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1a4d;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .final-message {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff1a4d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider">
+    <!-- Slide 1 -->
+    <div class="slide active"><h2>Hey Suraiya... I want to tell you something❤️</h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 2 -->
+    <div class="slide"><h2>tumi onek cuteeeeeeeeeeeee!!!!!!!!!!</h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 3 -->
+    <div class="slide"><h2>tumi jokhon amak voice send koro and ta ami shuni tokhon mone hoy ami weed niye high hoye gechi🥴</h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 4 -->
+    <div class="slide"><h2>And tomar oi chokh to MashAllah.😍 </h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 5 -->
+    <div class="slide"><h2>You're always in my thoughts 💭
+        tomar sathe ami aro time spend korte chai(for lifetime obviously)
+    </h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 6 -->
+    <div class="slide"><h2>I think we’d make the perfect Couple 💪</h2><button onclick="nextSlide()">Next →</button></div>
+
+    <!-- Slide 7 (Proposal) -->
+    <div class="slide">
+      <h2>So... Will you be my girlfriend? 💖</h2>
+      <button onclick="showFinal()">Yes 🥰</button>
+      <button onclick="showFinal()">Yes Ofcourse (No escape 😜)</button>
+      <div id="final" class="final-message"></div>
+      <button id="benefitsBtn" style="display:none;" onclick="startBenefits()">Click here to see benefits of me being a boyfriend 😎</button>
+    </div>
+
+    <!-- Benefit Slide 1 -->
+    <div class="slide">
+      <h2>Benefit #1: Unlimited free hugs 🤗</h2>
+      <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <!-- Benefit Slide 2 -->
+    <div class="slide">
+      <h2>Benefit #2: Personal comedian 🎭 (I’ll always make you laugh)</h2>
+      <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <!-- Benefit Slide 3 -->
+    <div class="slide">
+      <h2>Benefit #3: I'm Loyal 😏 (Cheating is for loosers)</h2>
+      <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <!-- Benefit Slide 4 -->
+    <div class="slide">
+      <h2>Benefit #4: Official bodyguard 🛡️ (No one messes with you!)</h2>
+      <p>So... deal sealed? 💍</p>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function nextSlide() {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }
+
+    function showFinal() {
+      document.getElementById("final").innerHTML = "Yaaay! 🎉 You’re officially my girlfriend ❤️ I LOVE YOU!!!";
+      document.getElementById("benefitsBtn").style.display = "inline-block";
+    }
+
+    function startBenefits() {
+      slides[current].classList.remove("active");
+      current = 7; // First benefit slide index
+      slides[current].classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
